@@ -38,6 +38,10 @@ env/
 
 # Local development
 .env
+.env.*
+secrets.toml
+*.key
+*.pem
 *.log
 
 # Testing
