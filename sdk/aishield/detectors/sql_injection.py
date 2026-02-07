@@ -20,7 +20,7 @@ class SqlInjectionDetector(Detector):
         (re.compile(r"\b(?:waitfor\s+delay\s*'|pg_sleep\s*\(|sleep\s*\(|benchmark\s*\()", re.I), 0.90, 0.80, "time_based"),
         
         # Medium confidence SQLi indicators
-        (re.compile(r"\b(?:or|and)\s+[\w.]+\s*[=<>!]+\s*[\w.'\"]+\s*(?:--|#|"|'|;|$)", re.I), 0.85, 0.75, "tautology"),
+        (re.compile(r"\b(?:or|and)\s+[\w.]+\s*[=<>!]+\s*[\w.'\"]+\s*(?:--|#|\"|'|;|$)", re.I), 0.85, 0.75, "tautology"),
         (re.compile(r"\b(?:select|insert|update|delete|drop|alter|truncate|create)\s+[\s\S]{1,100}?\b(?:from|into|table|database|where)\b", re.I), 0.80, 0.70, "sql_operation"),
         (re.compile(r"[;']\s*(?:--|#|\/\*)[\s\S]*?(?:\*\/|$)", re.M), 0.75, 0.65, "comment_termination"),
         (re.compile(r"\b(?:select\s+\*\s+from|insert\s+into\s+\w+\s*\()", re.I), 0.78, 0.68, "basic_injection"),
