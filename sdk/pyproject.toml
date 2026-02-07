@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aishield"
+version = "0.1.0"
+description = "AIShield SDK - local AI webapp security scanning"
+requires-python = ">=3.10"
+dependencies = [
+  "pydantic>=2.6",
+]
+
+[tool.setuptools]
+package-dir = {"" = "."}
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["aishield*"]
